@@ -40,6 +40,19 @@ def get_vm_by_id(vms: list[dict], vm_id:int) -> dict | None:
             return vm
     return None
 
+
+"""Write a function to validate_vm that takes a VM dictionary as input and checks if it has the required keys ('id', 'status', 'name'). If any key is missing, raise a ValueError with an appropriate message."""
+
+def validate_vm(vm: dict) -> bool:
+    if 'id' not in vm:
+        raise ValueError('id field is required')
+    elif 'name' not in vm:
+        raise ValueError("name field is required")
+    elif 'status' not in vm:
+        raise ValueError("status field is required")
+    else:
+        return True
+
 if __name__ == "__main__":
     # Example usage
     vms = [
@@ -52,8 +65,10 @@ if __name__ == "__main__":
     
     counts = count_vm_statuses(vms)
     vm = get_vm_by_id(vms, 3)
+    isValidate = validate_vm({"id": 1,"status":"active", "name":"VM1"})
     print(counts)  # Output: {'running': 2, 'stopped': 2, 'terminated': 1}
     print(vm)  # Output: {'id': 3, 'status': 'running', 'name': 'VM3'   }
+    print(isValidate);
 
 # Test cases
 assert count_vm_statuses([]) == {}
@@ -71,3 +86,9 @@ assert get_vm_by_id([
     {"id": 2, "status": "stopped"}  ], 2) == {"id": 2, "status": "stopped"}
 assert get_vm_by_id([{"id": 1, "status": "running"}], 3) is None
 assert get_vm_by_id([{"status": "running", "name": "VM1"}], 1) is None
+
+
+assert validate_vm({"id":"1", "name":"VM1", "status":"Active"}) is True
+assert validate_vm({"name":"VM1", "status":"Active"}) == ValueError( "id field is required")
+assert validate_vm({"id":"1", "status":"Active"}) is ValueError( "name field is required")
+assert validate_vm({"id":"1", "name":"VM1"}) is ValueError( "status field is required")
