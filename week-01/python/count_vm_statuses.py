@@ -89,6 +89,24 @@ assert get_vm_by_id([{"status": "running", "name": "VM1"}], 1) is None
 
 
 assert validate_vm({"id":"1", "name":"VM1", "status":"Active"}) is True
-assert validate_vm({"name":"VM1", "status":"Active"}) == ValueError( "id field is required")
-assert validate_vm({"id":"1", "status":"Active"}) is ValueError( "name field is required")
-assert validate_vm({"id":"1", "name":"VM1"}) is ValueError( "status field is required")
+
+try:
+    validate_vm({"name": "VM1", "status": "active"})
+except ValueError as e:
+    assert str(e) == "id field is required"
+else:
+    assert False, "Expected ValueError"
+
+try:
+    validate_vm({"id": "1", "status": "active"})
+except ValueError as e:
+    assert str(e) == "name field is required"
+else:
+    assert False, "Expected ValueError"
+
+try:
+    validate_vm({"name": "VM1", "id": "1"})
+except ValueError as e:
+    assert str(e) == "status field is required"
+else:
+    assert False, "Expected ValueError"
