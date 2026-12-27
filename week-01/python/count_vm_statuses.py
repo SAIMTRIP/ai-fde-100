@@ -21,18 +21,39 @@ def count_vm_statuses(vms):
     return status_counts
 
 
+""" Write function get_vm_by_id that takes a list of VMs and an ID as input and returns the VM with the matching ID. If no VM is found, return None. """
+
+def get_vm_by_id(vms, vm_id):
+
+    """
+    Get a VM by its ID.
+
+    Args:
+        vms (list): A list of dictionaries representing VMs, where each dictionary contains an 'id' key.
+        vm_id (int): The ID of the VM to retrieve.
+
+    Returns:
+        dict or None: The VM with the matching ID, or None if no VM is found.
+    """
+    for vm in vms:
+        if vm.get("id") == vm_id:
+            return vm
+    return None
+
 if __name__ == "__main__":
     # Example usage
     vms = [
-        {"id": 1, "status": "running"},
-        {"id": 2, "status": "stopped"},
-        {"id": 3, "status": "running"},
-        {"id": 4, "status": "terminated"},
-        {"id": 5, "status": "stopped"},
+        {"id": 1, "status": "running", "name": "VM1"},
+        {"id": 2, "status": "stopped", "name": "VM2"},
+        {"id": 3, "status": "running", "name": "VM3"},
+        {"id": 4, "status": "terminated", "name": "VM4"},
+        {"id": 5, "status": "stopped", "name": "VM5"},
     ]
     
     counts = count_vm_statuses(vms)
+    vm = get_vm_by_id(vms, 3)
     print(counts)  # Output: {'running': 2, 'stopped': 2, 'terminated': 1}
+    print(vm)  # Output: {'id': 3, 'status': 'running', 'name': 'VM3'   }
 
 # Test cases
 assert count_vm_statuses([]) == {}
@@ -42,3 +63,9 @@ assert count_vm_statuses([
     {"id": 2, "status": "stopped"},
     {"id": 3, "status": "running"}
 ]) == {"running": 2, "stopped": 1}
+
+assert get_vm_by_id([], 1) is None
+assert get_vm_by_id([{"id": 1, "status": "running"}], 1) == {"id": 1, "status": "running"}
+assert get_vm_by_id([
+    {"id": 1, "status": "running"},
+    {"id": 2, "status": "stopped"}  ], 2) == {"id": 2, "status": "stopped"} 
